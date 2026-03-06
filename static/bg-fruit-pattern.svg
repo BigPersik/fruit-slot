@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a0f24"/>
+      <stop offset="100%" style="stop-color:#0d0614"/>
+    </linearGradient>
+    <!-- ;8B:0 ?0B5@=C: D@C:B>2V :@C65G:8 -->
+    <pattern id="fruitPattern" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse">
+      <!-- ;8<>= -->
+      <ellipse cx="20" cy="25" rx="14" ry="12" fill="#e8c547" opacity="0.75"/>
+      <!-- 0?5;LA8= -->
+      <circle cx="55" cy="20" r="12" fill="#ff9f40" opacity="0.8"/>
+      <!-- 28=>3@04 -->
+      <circle cx="85" cy="45" r="11" fill="#6b2d5c" opacity="0.8"/>
+      <!-- 28H=O -->
+      <circle cx="15" cy="60" r="10" fill="#c0392b" opacity="0.8"/>
+      <!-- A;820 -->
+      <ellipse cx="50" cy="55" rx="12" ry="14" fill="#8e44ad" opacity="0.75"/>
+      <!-- ;8<>= -->
+      <ellipse cx="80" cy="75" rx="11" ry="10" fill="#d4af37" opacity="0.7"/>
+      <!-- 0?5;LA8= -->
+      <ellipse cx="25" cy="85" rx="10" ry="11" fill="#ffb366" opacity="0.7"/>
+      <!-- 28=>3@04 -->
+      <circle cx="60" cy="90" r="9" fill="#5c2470" opacity="0.7"/>
+      <!-- 28H=O -->
+      <circle cx="92" cy="18" r="8" fill="#e74c3c" opacity="0.75"/>
+      <circle cx="38" cy="42" r="7" fill="#c0392b" opacity="0.6"/>
+      <ellipse cx="72" cy="52" rx="8" ry="7" fill="#e8c547" opacity="0.6"/>
+      <circle cx="8" cy="82" r="6" fill="#6b2d5c" opacity="0.65"/>
+      <circle cx="95" cy="68" r="7" fill="#ff9f40" opacity="0.6"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect width="800" height="600" fill="url(#fruitPattern)"/>
+</svg>

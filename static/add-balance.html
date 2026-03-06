@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Поповнення балансу — Fruit Slot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0d0614;
+      --panel: #1a0f24;
+      --panel-light: #251833;
+      --accent: #d4af37;
+      --accent-bright: #e8c547;
+      --text: #e8e0f0;
+      --text-muted: #a89bb8;
+      --symbol-bg: #1e1228;
+      --reel-border: #3d2a55;
+      --purple-mid: #4a2c6a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Rubik', sans-serif;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .lang-wrap {
+      position: fixed;
+      top: 0;
+      right: 0;
+      z-index: 50;
+      padding: 0.5rem;
+    }
+    .lang-switch {
+      display: flex;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--reel-border);
+      background: var(--symbol-bg);
+    }
+    .lang-switch button {
+      padding: 0.35rem 0.6rem;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .lang-switch button.active { background: var(--accent); color: var(--bg); }
+    .lang-switch button:not(.active):hover { background: var(--reel-border); color: var(--text); }
+
+    .card {
+      background: linear-gradient(165deg, var(--panel-light) 0%, var(--panel) 100%);
+      border-radius: 20px;
+      padding: 2rem;
+      max-width: 380px;
+      width: 100%;
+      border: 1px solid var(--reel-border);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    }
+    .card h1 {
+      font-size: 1.25rem;
+      color: var(--accent-bright);
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+    .current {
+      background: var(--symbol-bg);
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      margin-bottom: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .current span:last-child { font-weight: 700; color: var(--accent-bright); }
+    .presets {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .presets button {
+      font-family: inherit;
+      font-weight: 700;
+      padding: 0.75rem;
+      border-radius: 10px;
+      border: 1px solid var(--reel-border);
+      background: var(--symbol-bg);
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .presets button:hover {
+      background: var(--purple-mid);
+      border-color: var(--accent);
+      color: var(--accent-bright);
+    }
+    .custom-row {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    .custom-row label { flex: 0 0 auto; color: var(--text-muted); font-size: 0.9rem; }
+    .custom-row input {
+      flex: 1;
+      padding: 0.6rem;
+      border-radius: 8px;
+      border: 1px solid var(--reel-border);
+      background: var(--symbol-bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .custom-row input:focus { outline: none; border-color: var(--accent); }
+    .custom-row input::-webkit-outer-spin-button,
+    .custom-row input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    .custom-row input[type=number] { -moz-appearance: textfield; }
+
+    .form-group { margin-bottom: 1rem; }
+    .form-group label {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      margin-bottom: 0.35rem;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 0.6rem;
+      border-radius: 8px;
+      border: 1px solid var(--reel-border);
+      background: var(--symbol-bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1rem;
+    }
+    .form-group input:focus { outline: none; border-color: var(--accent); }
+    .form-group input::placeholder { color: var(--text-muted); opacity: 0.7; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .form-row .form-group { margin-bottom: 0; }
+    .card-section { margin-top: 1.5rem; margin-bottom: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.08); }
+
+    .btn-primary {
+      width: 100%;
+      padding: 1rem;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(180deg, var(--accent-bright) 0%, var(--accent) 100%);
+      color: var(--bg);
+      cursor: pointer;
+      margin-top: 0.5rem;
+      margin-bottom: 0.75rem;
+      transition: transform 0.1s, box-shadow 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35); }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .btn-back {
+      display: block;
+      text-align: center;
+      padding: 0.5rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .btn-back:hover { color: var(--accent-bright); }
+    .error { font-size: 0.85rem; color: #e88; margin-top: 0.5rem; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="lang-wrap">
+    <div class="lang-switch">
+      <button type="button" id="langUA">UA</button>
+      <button type="button" id="langEN">EN</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h1 id="title">Поповнення балансу</h1>
+    <div class="current">
+      <span id="labelCurrent">Поточний баланс</span>
+      <span id="balanceValue">0</span>
+    </div>
+    <div class="presets">
+      <button type="button" data-amount="500">+500</button>
+      <button type="button" data-amount="1000">+1000</button>
+      <button type="button" data-amount="2000">+2000</button>
+      <button type="button" data-amount="5000">+5000</button>
+    </div>
+    <div class="custom-row">
+      <label id="labelCustom">Своя сума:</label>
+      <input type="number" id="customAmount" min="1" max="999999" placeholder="0" value="">
+    </div>
+
+    <div class="card-section">
+      <div class="form-group">
+        <label id="labelCardNumber">Номер картки</label>
+        <input type="text" id="cardNumber" inputmode="numeric" maxlength="19" placeholder="0000 0000 0000 0000" autocomplete="cc-number">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label id="labelCvv">CVV</label>
+          <input type="text" id="cvv" inputmode="numeric" maxlength="4" placeholder="123" autocomplete="cc-csc">
+        </div>
+        <div class="form-group">
+          <label id="labelExpiry">Термін дії (MM/РР)</label>
+          <input type="text" id="expiry" inputmode="numeric" maxlength="5" placeholder="MM/РР" autocomplete="cc-exp">
+        </div>
+      </div>
+    </div>
+
+    <p class="error hidden" id="error"></p>
+    <button type="button" class="btn-primary" id="btnAdd">Поповнити</button>
+    <a href="/" class="btn-back" id="linkBack">← Назад до гри</a>
+  </div>
+
+  <script>
+    const BALANCE_KEY = 'fruitSlotBalance';
+    const LANG_KEY = 'fruitSlotLang';
+    const t = {
+      uk: {
+        title: 'Поповнення балансу',
+        currentBalance: 'Поточний баланс',
+        customAmount: 'Своя сума:',
+        cardNumber: 'Номер картки',
+        cvv: 'CVV',
+        expiry: 'Термін дії (MM/РР)',
+        add: 'Поповнити',
+        back: '← Назад до гри',
+        errorMin: 'Введіть суму від 1',
+        errorMax: 'Максимум 999 999',
+        errorCard: 'Введіть номер картки (13–19 цифр)',
+        errorCvv: 'Введіть CVV (3–4 цифри)',
+        errorExpiry: 'Введіть термін дії (MM/РР)'
+      },
+      en: {
+        title: 'Top up balance',
+        currentBalance: 'Current balance',
+        customAmount: 'Custom amount:',
+        cardNumber: 'Card number',
+        cvv: 'CVV',
+        expiry: 'Expiry (MM/YY)',
+        add: 'Top up',
+        back: '← Back to game',
+        errorMin: 'Enter amount from 1',
+        errorMax: 'Maximum 999,999',
+        errorCard: 'Enter card number (13–19 digits)',
+        errorCvv: 'Enter CVV (3–4 digits)',
+        errorExpiry: 'Enter expiry date (MM/YY)'
+      }
+    };
+    let lang = localStorage.getItem(LANG_KEY) || 'uk';
+    function msg(key) { return t[lang][key] || t.uk[key]; }
+    function applyLang() {
+      document.documentElement.lang = lang === 'uk' ? 'uk' : 'en';
+      document.getElementById('title').textContent = msg('title');
+      document.getElementById('labelCurrent').textContent = msg('currentBalance');
+      document.getElementById('labelCustom').textContent = msg('customAmount');
+      document.getElementById('labelCardNumber').textContent = msg('cardNumber');
+      document.getElementById('labelCvv').textContent = msg('cvv');
+      document.getElementById('labelExpiry').textContent = msg('expiry');
+      document.getElementById('cardNumber').placeholder = lang === 'uk' ? '0000 0000 0000 0000' : '0000 0000 0000 0000';
+      document.getElementById('expiry').placeholder = lang === 'uk' ? 'MM/РР' : 'MM/YY';
+      document.getElementById('btnAdd').textContent = msg('add');
+      document.getElementById('linkBack').textContent = msg('back');
+      document.getElementById('langUA').classList.toggle('active', lang === 'uk');
+      document.getElementById('langEN').classList.toggle('active', lang === 'en');
+    }
+
+    function getBalance() {
+      const v = parseInt(localStorage.getItem(BALANCE_KEY), 10);
+      return isNaN(v) ? 0 : Math.max(0, v);
+    }
+    function setBalance(value) {
+      localStorage.setItem(BALANCE_KEY, String(Math.max(0, value)));
+    }
+
+    const balanceEl = document.getElementById('balanceValue');
+    const customInput = document.getElementById('customAmount');
+    const cardNumberEl = document.getElementById('cardNumber');
+    const cvvEl = document.getElementById('cvv');
+    const expiryEl = document.getElementById('expiry');
+    const errorEl = document.getElementById('error');
+    const btnAdd = document.getElementById('btnAdd');
+
+    cardNumberEl.addEventListener('input', function() {
+      let v = this.value.replace(/\D/g, '').slice(0, 19);
+      this.value = v.replace(/(\d{4})(?=\d)/g, '$1 ').trim();
+    });
+    cvvEl.addEventListener('input', function() {
+      this.value = this.value.replace(/\D/g, '').slice(0, 4);
+    });
+    expiryEl.addEventListener('input', function() {
+      let v = this.value.replace(/\D/g, '');
+      if (v.length >= 2) v = v.slice(0, 2) + '/' + v.slice(2, 4);
+      this.value = v;
+    });
+
+    function showError(text) {
+      errorEl.textContent = text;
+      errorEl.classList.remove('hidden');
+    }
+    function hideError() {
+      errorEl.classList.add('hidden');
+    }
+
+    function updateBalanceDisplay() {
+      balanceEl.textContent = getBalance();
+    }
+
+    document.querySelectorAll('.presets button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const amount = parseInt(btn.dataset.amount, 10);
+        customInput.value = amount;
+        hideError();
+      });
+    });
+
+    function validateCard() {
+      const digits = cardNumberEl.value.replace(/\D/g, '');
+      if (digits.length < 13 || digits.length > 19) {
+        showError(msg('errorCard'));
+        return false;
+      }
+      const cvv = cvvEl.value.replace(/\D/g, '');
+      if (cvv.length < 3 || cvv.length > 4) {
+        showError(msg('errorCvv'));
+        return false;
+      }
+      const exp = expiryEl.value.trim();
+      const match = exp.match(/^(\d{2})\/(\d{2})$/);
+      if (!match) {
+        showError(msg('errorExpiry'));
+        return false;
+      }
+      const month = parseInt(match[1], 10);
+      if (month < 1 || month > 12) {
+        showError(msg('errorExpiry'));
+        return false;
+      }
+      return true;
+    }
+
+    btnAdd.addEventListener('click', () => {
+      hideError();
+      let amount = parseInt(customInput.value, 10);
+      if (isNaN(amount) || amount < 1) {
+        showError(msg('errorMin'));
+        return;
+      }
+      if (amount > 999999) {
+        showError(msg('errorMax'));
+        return;
+      }
+      if (!validateCard()) return;
+      setBalance(getBalance() + amount);
+      window.location.href = '/';
+    });
+
+    document.getElementById('langUA').addEventListener('click', () => {
+      lang = 'uk';
+      localStorage.setItem(LANG_KEY, 'uk');
+      applyLang();
+    });
+    document.getElementById('langEN').addEventListener('click', () => {
+      lang = 'en';
+      localStorage.setItem(LANG_KEY, 'en');
+      applyLang();
+    });
+
+    updateBalanceDisplay();
+    applyLang();
+  </script>
+</body>
+</html>

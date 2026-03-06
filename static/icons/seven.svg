@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Червоний щит (геральдична форма) -->
+  <path d="M32 5 L56 15 L56 36 Q56 52 32 60 Q8 52 8 36 L8 15 Z" 
+        fill="#B22222" stroke="#8B0000" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Легка тінь для об'єму -->
+  <path d="M32 9 L50 17 L50 34 Q50 48 32 55 Q14 48 14 34 L14 17 Z" 
+        fill="none" stroke="rgba(0,0,0,0.15)" stroke-width="1"/>
+  <!-- Золота сімка: намальована двома лініями (горизонталь + похила) -->
+  <g stroke="#E8B923" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 20 L46 20" stroke-width="6"/>
+    <path d="M46 20 L28 48" stroke-width="6"/>
+  </g>
+  <g fill="none" stroke="#B8921F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 20 L46 20"/>
+    <path d="M46 20 L28 48"/>
+  </g>
+  <!-- Блиск на щиті -->
+  <path d="M14 22 L20 19 L20 28 L14 31 Z" fill="rgba(255,255,255,0.14)"/>
+</svg>
